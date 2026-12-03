@@ -2,314 +2,464 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ফাইল পাঠান - তারেক ডিজিটাল সেন্টার</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>তারেক ডিজিটাল সেন্টার — ফাইল পাঠান</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --accent: #0284c7;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #0f766e;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --muted: #475569;
+      --border: rgba(148, 163, 184, 0.35);
       --danger: #ef4444;
       --success: #16a34a;
-      --shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: 'Hind Siliguri', sans-serif;
-      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 50%, #ccfbf1 100%);
-      min-height: 100vh;
-      color: var(--text);
-      padding: 20px 14px 40px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .container {
+    html, body {
       width: 100%;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Hind Siliguri', sans-serif;
+      color: var(--text);
+      user-select: none;
     }
 
-    /* Shop Header Card */
-    .shop-header {
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: var(--shadow);
-      position: relative;
+    /* Animated Sky & Nature Background */
+    .nature-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #dcfce7 82%, #86efac 100%);
       overflow: hidden;
     }
 
-    .shop-header::after {
+    .sun-glow {
+      position: absolute;
+      top: 6%;
+      right: 10%;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.98) 0%, rgba(253, 224, 71, 0.55) 45%, rgba(253, 224, 71, 0) 75%);
+      animation: sunPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      filter: blur(0.5px);
+    }
+
+    .cloud::before, .cloud::after {
       content: "";
       position: absolute;
-      right: -30px;
-      top: -30px;
-      width: 130px;
-      height: 130px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.78);
       border-radius: 50%;
     }
 
-    .shop-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      letter-spacing: 0.3px;
+    .cloud-1 {
+      width: 130px;
+      height: 38px;
+      top: 11%;
+      left: -150px;
+      animation: driftCloud 34s linear infinite;
+    }
+    .cloud-1::before { width: 56px; height: 56px; top: -24px; left: 20px; }
+    .cloud-1::after { width: 42px; height: 42px; top: -16px; left: 62px; }
+
+    .cloud-2 {
+      width: 170px;
+      height: 46px;
+      top: 22%;
+      left: -200px;
+      opacity: 0.65;
+      animation: driftCloud 48s linear infinite 12s;
+    }
+    .cloud-2::before { width: 70px; height: 70px; top: -30px; left: 28px; }
+    .cloud-2::after { width: 52px; height: 52px; top: -20px; left: 82px; }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 260px)); }
     }
 
-    .shop-name {
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 6px;
+    .hill-back {
+      position: absolute;
+      bottom: -55px;
+      left: -10%;
+      width: 120%;
+      height: 155px;
+      background: rgba(74, 222, 128, 0.45);
+      border-radius: 65% 55% 0 0 / 100% 100% 0 0;
     }
 
-    .shop-address {
-      font-size: 15px;
-      color: #e2e8f0;
-      margin-bottom: 12px;
+    .hill-front {
+      position: absolute;
+      bottom: -70px;
+      right: -10%;
+      width: 120%;
+      height: 130px;
+      background: rgba(34, 197, 94, 0.55);
+      border-radius: 50% 70% 0 0 / 100% 100% 0 0;
     }
 
-    .shop-contact {
+    /* Main Fixed App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 12px 14px 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 14px;
-      color: #f0fdfa;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      padding-top: 12px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
     }
 
-    .contact-item {
+    /* Shop Card */
+    .shop-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 118, 110, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .shop-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shop-info-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shop-name-wrap {
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    /* Main Upload Card */
-    .main-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
-    .file-count-badge {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #99f6e4;
-      padding: 6px 14px;
+    .shop-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .verify-badge-img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .shop-address {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .shop-right-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .shop-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+      color: #f0fdfa;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Center Workspace Card */
+    .workspace-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    .add-more-btn {
-      background: #f8fafc;
-      color: var(--text);
-      border: 1px dashed #94a3b8;
-      padding: 6px 14px;
-      border-radius: 10px;
+    .clear-all-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Empty Chooser Box */
+    .empty-chooser {
+      flex: 1;
+      min-height: 0;
+      border: 2px dashed #0284c7;
+      border-radius: 14px;
+      background: rgba(240, 249, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .add-more-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    /* Empty File Chooser UI */
-    .empty-chooser {
-      border: 2px dashed #94a3b8;
-      border-radius: 16px;
-      padding: 38px 20px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
     .empty-chooser:hover,
     .empty-chooser.dragover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      transform: translateY(-2px);
+      background: #e0f2fe;
+      border-color: var(--primary-dark);
     }
 
-    .chooser-icon-wrap {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
+    .chooser-circle {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: #ccfbf1;
-      color: var(--primary-dark);
+      background: #bae6fd;
+      color: #0369a1;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 8px;
     }
 
-    .chooser-title {
-      font-size: 19px;
+    .chooser-heading {
+      font-size: 17px;
       font-weight: 700;
-      margin-bottom: 6px;
       color: var(--text);
+      margin-bottom: 3px;
     }
 
-    .chooser-subtitle {
-      font-size: 14px;
+    .chooser-sub {
+      font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
-    .chooser-btn {
+    .chooser-action-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--primary);
-      color: #fff;
-      padding: 10px 20px;
+      color: #ffffff;
+      padding: 8px 16px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    /* Selected Files List */
-    .files-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+    /* Selected Files Single-Row Horizontal Scroll */
+    .selected-area {
+      flex: 1;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
     }
 
-    .file-item {
+    .horizontal-scroll-row {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 4px 6px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .horizontal-scroll-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .horizontal-scroll-row::-webkit-scrollbar-thumb {
+      background: rgba(2, 132, 199, 0.45);
+      border-radius: 999px;
+    }
+
+    .file-card-col {
       position: relative;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #f8fafc;
-      padding: 10px;
+      flex: 0 0 132px;
+      width: 132px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
-      transition: box-shadow 0.2s ease;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .file-item:hover {
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    .file-card-col:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
     }
 
-    .remove-file-btn {
+    .close-file-btn {
       position: absolute;
-      top: -8px;
-      right: -8px;
-      width: 28px;
-      height: 28px;
+      top: -7px;
+      right: -7px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       background: var(--danger);
       color: #ffffff;
-      font-size: 16px;
-      font-weight: bold;
-      line-height: 1;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.35);
-      z-index: 2;
-      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
     }
 
-    .remove-file-btn:hover {
-      transform: scale(1.1);
-      background: #dc2626;
-    }
-
-    .preview-box {
+    .thumb-box {
       width: 100%;
-      height: 120px;
-      border-radius: 10px;
-      background: #e2e8f0;
+      height: 82px;
+      border-radius: 8px;
+      background: #f1f5f9;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
 
-    .preview-box img {
+    .thumb-box img,
+    .thumb-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .doc-placeholder {
+    .video-play-tag {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+    }
+
+    .file-icon-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      color: var(--muted);
-      padding: 10px;
-      text-align: center;
+      gap: 4px;
+      color: #334155;
     }
 
-    .doc-ext {
-      font-size: 12px;
+    .file-ext-pill {
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      background: #cbd5e1;
-      color: #1e293b;
-      padding: 2px 8px;
-      border-radius: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
     }
 
-    .file-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .file-name {
-      font-size: 13px;
+    .file-card-name {
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -317,335 +467,601 @@
       text-overflow: ellipsis;
     }
 
-    .file-size {
-      font-size: 12px;
+    .file-card-size {
+      font-size: 11px;
       color: var(--muted);
     }
 
-    /* Send Button */
-    .send-btn {
+    .add-more-below-btn {
+      align-self: center;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1.5px dashed #0284c7;
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .add-more-below-btn:hover {
+      background: #e0f2fe;
+    }
+
+    /* Pinned Bottom Send Bar */
+    .pinned-footer {
+      flex-shrink: 0;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .send-main-btn {
       width: 100%;
-      padding: 15px 22px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7 0%, #0f766e 100%);
       color: #ffffff;
       font-family: inherit;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 10px 22px -6px rgba(2, 132, 199, 0.45);
-      transition: transform 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      gap: 9px;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .send-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 26px -6px rgba(2, 132, 199, 0.55);
+    .send-main-btn:active:not(:disabled) {
+      transform: scale(0.99);
     }
 
-    .send-btn:disabled {
+    .send-main-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    /* Modal / Popup Overlay */
-    .modal-overlay {
+    /* Modals */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 999;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      padding: 16px;
+      z-index: 1000;
     }
 
-    .modal-overlay.show {
+    .overlay.active {
       display: flex;
-      opacity: 1;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
       max-width: 420px;
       background: #ffffff;
       border-radius: 20px;
-      padding: 26px 22px;
+      padding: 22px 20px;
       text-align: center;
       position: relative;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
-      transform: scale(0.9);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+      animation: modalPop 0.25s ease;
     }
 
-    .modal-overlay.show .modal-box {
-      transform: scale(1);
+    @keyframes modalPop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
 
-    .modal-close-icon {
+    .modal-x-btn {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 34px;
-      height: 34px;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
       background: #f1f5f9;
       color: #334155;
-      font-size: 20px;
-      font-weight: bold;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
     }
 
-    .modal-close-icon:hover {
+    .modal-x-btn:hover {
       background: #e2e8f0;
-      color: #0f172a;
     }
 
-    /* Progress Popup Styles */
-    .progress-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    /* Bird Flying Progress Track */
+    .bird-flight-stage {
+      position: relative;
+      width: 100%;
+      height: 58px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      margin: 12px 0 10px;
+      overflow: hidden;
     }
 
-    .progress-current-file {
-      font-size: 13px;
+    .bird-runner {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      transition: left 0.28s ease;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      filter: drop-shadow(0 3px 5px rgba(2, 132, 199, 0.25));
+    }
+
+    .wing-flap {
+      transform-origin: 24px 24px;
+      animation: wingFlap 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlap {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(22deg); }
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 6px;
+      margin-bottom: 14px;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 16px;
+    }
+
+    .stat-item strong {
+      font-size: 17px;
+    }
+
+    .cancel-upload-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Confirm Dialog Buttons */
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary-soft {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-solid {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: var(--danger);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Animated Success Check */
+    .success-ring {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #dcfce7;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popScale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.3); opacity: 0; }
+      75% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .check-stroke {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawStroke 0.5s ease forwards 0.15s;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .more-send-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--success);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Large Preview Modal */
+    .preview-modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88dvh;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+    }
+
+    .preview-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-right: 36px;
+    }
+
+    .preview-modal-title {
+      font-size: 15px;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .percent-display {
-      font-size: 34px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 14px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .counts-row {
-      display: flex;
-      justify-content: space-around;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+    .preview-stage {
+      flex: 1;
+      min-height: 260px;
+      max-height: 72dvh;
+      background: #0f172a;
       border-radius: 12px;
-      padding: 12px 10px;
-      font-size: 14px;
-    }
-
-    .count-box strong {
-      display: block;
-      font-size: 18px;
-      color: var(--text);
-    }
-
-    /* Animated Success Checkmark */
-    .success-anim-wrap {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #dcfce7;
+      overflow: auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      70% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
-    .checkmark-svg {
-      width: 46px;
-      height: 46px;
-      stroke: var(--success);
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .checkmark-path {
-      stroke-dasharray: 50;
-      stroke-dashoffset: 50;
-      animation: drawCheck 0.55s ease forwards 0.15s;
-    }
-
-    @keyframes drawCheck {
-      to { stroke-dashoffset: 0; }
-    }
-
-    .success-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .success-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .more-files-btn {
+    .preview-stage video {
       width: 100%;
-      padding: 12px 18px;
+      max-height: 100%;
+      outline: none;
+    }
+
+    .preview-stage iframe {
+      width: 100%;
+      height: 68dvh;
       border: none;
-      border-radius: 12px;
-      background: var(--success);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      background: #ffffff;
     }
 
-    .more-files-btn:hover {
-      background: #15803d;
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 480px) {
-      .shop-name { font-size: 22px; }
-      .files-grid { grid-template-columns: repeat(2, 1fr); }
+    .unsupported-preview-box {
+      color: #f8fafc;
+      text-align: center;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Shop Information Header -->
-    <header class="shop-header">
-      <span class="shop-badge">ডিজিটাল ফাইল সাবমিশন পোর্টাল</span>
-      <h1 class="shop-name">তারেক ডিজিটাল সেন্টার</h1>
-      <p class="shop-address">আমতলী বাজার, খানসামা, দিনাজপুর</p>
-      <div class="shop-contact">
-        <div class="contact-item">
-          <span>📞</span>
-          <span>মোবাইলঃ ০১৭৩৭০৮৯২৯৬</span>
+  <!-- Animated Sky & Nature Background -->
+  <div class="nature-bg" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="hill-back"></div>
+    <div class="hill-front"></div>
+  </div>
+
+  <!-- Fixed Height Main Shell -->
+  <div class="app-shell">
+    <!-- Shop Card -->
+    <header class="shop-card">
+      <div class="shop-top-row">
+        <div class="shop-info-col">
+          <div class="shop-name-wrap">
+            <h1 class="shop-name">তারেক ডিজিটাল সেন্টার</h1>
+            <img
+              class="verify-badge-img"
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCqVcgtyeWoe4ka60hfOVhhoQqdM_VdDV5O-q7qM1XCGejZfV6MToHlv0ebExRV-fmqSaSWq45SaR_UE8C_Vs2EkzRpuRnx9D_oQgeNWevnDPU4IGjjdlGR-DtH-p6PKFtfj2k04oRhh2jRK1spCJ-vfsMmxu3UdoY49QVNPb6tnPoEW0YftOe5AXS4v6I/s512/verify.png"
+              alt="Verified"
+            />
+          </div>
+          <p class="shop-address">আমতলী বাজার, খানসামা, দিনাজপুর</p>
         </div>
-        <div class="contact-item">
-          <span>✉️</span>
+        <img
+          class="shop-right-img"
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjoQ_AFNLcNHWSvDUgBvvOcqqc3B0c7O5uALajpK54pUBBItBfXbvhYgb70nMhuruGoRSfX5qO0TLHRoHowd3nJc4Prg437q7QXjyrs6cSbcF-8vHwQ7zIWHM319k2wEalEysRB8rLoFTt-Pe1UaMy7ldK_2l0wSNRdR_b-Yo6Z5VYxZnMEQDfOuUlCDUz_/s320/TDCTool%20(3r).png"
+          alt="তারেক ডিজিটাল সেন্টার"
+        />
+      </div>
+
+      <div class="shop-contact-row">
+        <div class="contact-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>মোবাইলঃ 01737089296</span>
+        </div>
+        <div class="contact-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
           <span>ইমেইলঃ tarekaziz.tech@gmail.com</span>
         </div>
       </div>
     </header>
 
-    <!-- Main File Selection & Send Card -->
-    <main class="main-card">
+    <!-- Main Workspace -->
+    <main class="workspace-card">
       <input type="file" id="fileInput" multiple style="display: none;" />
 
-      <div class="top-bar">
-        <div class="file-count-badge" id="fileCountText">সিলেক্ট করা ফাইলঃ ০ টি</div>
-        <button type="button" class="add-more-btn" id="addMoreBtn" style="display: none;" onclick="openFilePicker()">
-          + আরও ফাইল যোগ করুন
+      <div class="workspace-header">
+        <div class="count-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+            <polyline points="13 2 13 9 20 9"></polyline>
+          </svg>
+          <span id="selectedCountLabel">সিলেক্ট করা ফাইলঃ ০ টি</span>
+        </div>
+
+        <button type="button" class="clear-all-btn" id="clearAllBtn" onclick="clearAllFiles()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>সব বাদ দিন</span>
         </button>
       </div>
 
-      <!-- Empty Chooser UI (Shown initially or when all files removed) -->
+      <!-- Empty Chooser UI -->
       <div class="empty-chooser" id="emptyChooser" onclick="openFilePicker()">
-        <div class="chooser-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="chooser-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
         </div>
-        <div class="chooser-title">আপনার ফাইল বা ছবি সিলেক্ট করুন</div>
-        <div class="chooser-subtitle">এখানে ক্লিক করে ফাইল পিকার খুলুন অথবা ফাইল ড্র্যাগ করে ছেড়ে দিন</div>
-        <div class="chooser-btn">
-          <span>📁 ফাইল নির্বাচন করুন</span>
+        <div class="chooser-heading">ফাইল বা ছবি নির্বাচন করুন</div>
+        <div class="chooser-sub">ক্লিক করে ফাইল পিকার খুলুন অথবা এখানে ড্র্যাগ করে ছেড়ে দিন</div>
+        <div class="chooser-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>ফাইল চুজ করুন</span>
         </div>
       </div>
 
-      <!-- Selected Files Grid -->
-      <div class="files-grid" id="filesGrid" style="display: none;"></div>
+      <!-- Selected Files Single Row + Add More Below -->
+      <div class="selected-area" id="selectedArea">
+        <div class="horizontal-scroll-row" id="horizontalScrollRow"></div>
+        <button type="button" class="add-more-below-btn" onclick="openFilePicker()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>আরও ফাইল যোগ করুন</span>
+        </button>
+      </div>
+    </main>
 
-      <!-- Send Button with Send Icon -->
-      <button type="button" class="send-btn" id="sendBtn" onclick="startUploadProcess()" disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pinned Send Button Footer -->
+    <footer class="pinned-footer">
+      <button type="button" class="send-main-btn" id="sendMainBtn" onclick="startUpload()" disabled>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
         </svg>
         <span>ফাইল পাঠিয়ে দিন</span>
       </button>
-    </main>
+    </footer>
   </div>
 
-  <!-- Progress Popup Modal -->
-  <div class="modal-overlay" id="progressModal">
-    <div class="modal-box">
-      <div class="progress-title">ফাইল আপলোড হচ্ছে...</div>
-      <div class="progress-current-file" id="currentFileLabel">প্রস্তুত হচ্ছে</div>
-      <div class="percent-display" id="progressPercent">0%</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
+  <!-- Large File Preview Modal (Image / Video / PDF) -->
+  <div class="overlay" id="previewOverlay" onclick="handlePreviewBackdropClick(event)">
+    <div class="preview-modal-card">
+      <button type="button" class="modal-x-btn" onclick="closeFilePreview()" aria-label="Close Preview">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="preview-modal-top">
+        <div class="preview-modal-title" id="previewTitle">ফাইল প্রিভিউ</div>
       </div>
-      <div class="counts-row">
-        <div class="count-box">
-          <span style="color: var(--muted);">মোট ফাইল</span>
-          <strong id="totalFilesCount">0</strong>
+      <div class="preview-stage" id="previewStage"></div>
+    </div>
+  </div>
+
+  <!-- Upload Progress Modal with Flying Bird -->
+  <div class="overlay" id="progressOverlay">
+    <div class="modal-card">
+      <h3 style="font-size: 19px; font-weight: 700;">ফাইল পাঠানো হচ্ছে...</h3>
+      <p id="progressFileName" style="font-size: 13px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">প্রস্তুত হচ্ছে</p>
+
+      <!-- Bird carrying file in beak -->
+      <div class="bird-flight-stage">
+        <div class="bird-runner" id="birdRunner">
+          <svg width="58" height="44" viewBox="0 0 76 54" fill="none">
+            <!-- File held in beak -->
+            <g transform="translate(52, 18)">
+              <rect x="0" y="0" width="15" height="19" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
+              <line x1="3" y1="5" x2="12" y2="5" stroke="#0284c7" stroke-width="1.5" />
+              <line x1="3" y1="9" x2="12" y2="9" stroke="#64748b" stroke-width="1.5" />
+              <line x1="3" y1="13" x2="9" y2="13" stroke="#64748b" stroke-width="1.5" />
+            </g>
+            <!-- Tail -->
+            <polygon points="14,27 2,21 5,32" fill="#0369a1" />
+            <!-- Body -->
+            <ellipse cx="28" cy="28" rx="16" ry="11" fill="#0284c7" />
+            <!-- Belly -->
+            <ellipse cx="31" cy="31" rx="10" ry="6" fill="#bae6fd" />
+            <!-- Head -->
+            <circle cx="42" cy="21" r="8.5" fill="#0284c7" />
+            <!-- Eye -->
+            <circle cx="44.5" cy="19" r="1.8" fill="#0f172a" />
+            <!-- Beak -->
+            <polygon points="50,20 57,22 50,25" fill="#f59e0b" />
+            <!-- Flapping Wing -->
+            <g class="wing-flap">
+              <path d="M22 25 C16 12, 32 10, 35 24 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+            </g>
+          </svg>
         </div>
-        <div class="count-box">
-          <span style="color: var(--success);">সম্পন্ন হয়েছে</span>
-          <strong id="completedFilesCount" style="color: var(--success);">0</strong>
+      </div>
+
+      <div id="progressPercentText" style="font-size: 30px; font-weight: 700; color: #0284c7; margin-bottom: 6px;">0%</div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span>মোট ফাইল</span>
+          <strong id="statTotal">0</strong>
         </div>
-        <div class="count-box">
-          <span style="color: var(--accent);">বাকি আছে</span>
-          <strong id="remainingFilesCount" style="color: var(--accent);">0</strong>
+        <div class="stat-item">
+          <span>সম্পন্ন</span>
+          <strong id="statDone" style="color: var(--success);">0</strong>
         </div>
+        <div class="stat-item">
+          <span>বাকি আছে</span>
+          <strong id="statLeft" style="color: #0284c7;">0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="cancel-upload-btn" onclick="requestCancelUpload()">
+        আপলোড বাতিল করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="overlay" id="cancelConfirmOverlay">
+    <div class="modal-card">
+      <h3 style="font-size: 19px; font-weight: 700; color: var(--danger);">আপলোড বাতিল করবেন?</h3>
+      <p style="font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.5;">
+        আপনি কি নিশ্চিতভাবে চলমান ফাইল পাঠানো বাতিল করতে চান?
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary-soft" onclick="dismissCancelConfirm()">চালিয়ে যান</button>
+        <button type="button" class="btn-danger-solid" onclick="confirmCancelUpload()">হ্যাঁ, বাতিল করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- Success Popup Modal -->
-  <div class="modal-overlay" id="successModal">
-    <div class="modal-box">
-      <button type="button" class="modal-close-icon" onclick="closeSuccessModal()" title="বন্ধ করুন">×</button>
-      <div class="success-anim-wrap">
-        <svg class="checkmark-svg" viewBox="0 0 52 52">
-          <path class="checkmark-path" d="M14 27 l8 8 l16 -16" />
+  <!-- Exit Home Alert Modal -->
+  <div class="overlay" id="exitAlertOverlay">
+    <div class="modal-card">
+      <h3 style="font-size: 19px; font-weight: 700; color: var(--text);">পেজ থেকে বের হতে চান?</h3>
+      <p style="font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.5;">
+        আপনি কি তারেক ডিজিটাল সেন্টারের ফাইল পাঠানোর পেজ থেকে বের হতে চান?
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary-soft" onclick="dismissExitAlert()">থাকুন</button>
+        <button type="button" class="btn-danger-solid" onclick="confirmExitPage()">বের হন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="overlay" id="successOverlay">
+    <div class="modal-card">
+      <button type="button" class="modal-x-btn" onclick="closeSuccessAndClear()" aria-label="Close Success">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="success-ring">
+        <svg width="42" height="42" viewBox="0 0 52 52" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="check-stroke" d="M13 27 l9 9 l17 -17" />
         </svg>
       </div>
-      <h2 class="success-title" id="successTitle">ফাইল সফলভাবে পাঠানো হয়েছে!</h2>
-      <p class="success-desc" id="successDesc">আপনার নির্বাচিত ফাইলগুলো তারেক ডিজিটাল সেন্টারে পৌঁছে গেছে।</p>
-      <button type="button" class="more-files-btn" onclick="sendMoreFiles()">আরও ফাইল পাঠান</button>
+      <h3 id="successHeading" style="font-size: 21px; font-weight: 700; color: var(--text);">ফাইল সফলভাবে পাঠানো হয়েছে!</h3>
+      <p id="successSubText" style="font-size: 14px; color: var(--muted); margin: 6px 0 18px; line-height: 1.5;"></p>
+      <button type="button" class="more-send-btn" onclick="sendMoreFromSuccess()">আরও ফাইল পাঠান</button>
     </div>
   </div>
 
@@ -653,24 +1069,46 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyW4DaqlTKLIJAa_702FduMKHaaRxwmMwbyNBEhUexFG7zmJA0COMKAYdk-Jy57vN0p/exec';
 
     let selectedFiles = [];
+    let isUploading = false;
+    let cancelUploadRequested = false;
+    let isPreviewOpen = false;
+    let activeObjectUrls = [];
+
     const fileInput = document.getElementById('fileInput');
     const emptyChooser = document.getElementById('emptyChooser');
-    const filesGrid = document.getElementById('filesGrid');
-    const fileCountText = document.getElementById('fileCountText');
-    const addMoreBtn = document.getElementById('addMoreBtn');
-    const sendBtn = document.getElementById('sendBtn');
+    const selectedArea = document.getElementById('selectedArea');
+    const horizontalScrollRow = document.getElementById('horizontalScrollRow');
+    const selectedCountLabel = document.getElementById('selectedCountLabel');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const sendMainBtn = document.getElementById('sendMainBtn');
 
     function toBanglaDigits(num) {
-      const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      return String(num).replace(/\d/g, d => map[d]);
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bn[d]);
     }
 
-    function formatBytes(bytes) {
-      if (bytes === 0) return '0 Bytes';
-      const k = 1024;
-      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    function formatSize(bytes) {
+      if (!bytes) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return parseFloat((bytes / Math.pow(1024, i)).toFixed(1)) + ' ' + units[i];
+    }
+
+    function getFileExtension(name) {
+      const parts = name.split('.');
+      return parts.length > 1 ? parts.pop().toLowerCase() : '';
+    }
+
+    function isImageFile(file) {
+      return file.type.startsWith('image/') || ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'].includes(getFileExtension(file.name));
+    }
+
+    function isVideoFile(file) {
+      return file.type.startsWith('video/') || ['mp4', 'webm', 'ogg', 'mov', '3gp', 'mkv'].includes(getFileExtension(file.name));
+    }
+
+    function isPdfFile(file) {
+      return file.type === 'application/pdf' || getFileExtension(file.name) === 'pdf';
     }
 
     function openFilePicker() {
@@ -680,21 +1118,20 @@
 
     fileInput.addEventListener('change', (e) => {
       if (e.target.files && e.target.files.length > 0) {
-        addFilesToList(Array.from(e.target.files));
+        addFiles(Array.from(e.target.files));
       }
     });
 
-    // Drag & Drop support
-    ['dragenter', 'dragover'].forEach(eventName => {
-      emptyChooser.addEventListener(eventName, (e) => {
+    ['dragenter', 'dragover'].forEach(evt => {
+      emptyChooser.addEventListener(evt, (e) => {
         e.preventDefault();
         e.stopPropagation();
         emptyChooser.classList.add('dragover');
       });
     });
 
-    ['dragleave', 'drop'].forEach(eventName => {
-      emptyChooser.addEventListener(eventName, (e) => {
+    ['dragleave', 'drop'].forEach(evt => {
+      emptyChooser.addEventListener(evt, (e) => {
         e.preventDefault();
         e.stopPropagation();
         emptyChooser.classList.remove('dragover');
@@ -703,109 +1140,222 @@
 
     emptyChooser.addEventListener('drop', (e) => {
       if (e.dataTransfer && e.dataTransfer.files.length > 0) {
-        addFilesToList(Array.from(e.dataTransfer.files));
+        addFiles(Array.from(e.dataTransfer.files));
       }
     });
 
-    function addFilesToList(newFiles) {
+    function addFiles(newFiles) {
       newFiles.forEach(file => {
-        const exists = selectedFiles.some(
+        const dup = selectedFiles.some(
           f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
         );
-        if (!exists) {
-          selectedFiles.push(file);
-        }
+        if (!dup) selectedFiles.push(file);
       });
-      renderSelectedFiles();
+      renderFilesRow();
     }
 
-    function removeFileAt(index) {
+    function removeSingleFile(index) {
       selectedFiles.splice(index, 1);
-      renderSelectedFiles();
+      renderFilesRow();
     }
 
-    function renderSelectedFiles() {
+    function clearAllFiles() {
+      selectedFiles = [];
+      renderFilesRow();
+    }
+
+    function revokeThumbUrls() {
+      activeObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      activeObjectUrls = [];
+    }
+
+    function renderFilesRow() {
+      revokeThumbUrls();
       const count = selectedFiles.length;
-      fileCountText.textContent = `সিলেক্ট করা ফাইলঃ ${toBanglaDigits(count)} টি`;
-      sendBtn.disabled = count === 0;
+      selectedCountLabel.textContent = `সিলেক্ট করা ফাইলঃ ${toBanglaDigits(count)} টি`;
+      sendMainBtn.disabled = count === 0;
+      clearAllBtn.style.display = count > 0 ? 'inline-flex' : 'none';
 
       if (count === 0) {
-        emptyChooser.style.display = 'block';
-        filesGrid.style.display = 'none';
-        addMoreBtn.style.display = 'none';
-        filesGrid.innerHTML = '';
+        emptyChooser.style.display = 'flex';
+        selectedArea.style.display = 'none';
+        horizontalScrollRow.innerHTML = '';
         return;
       }
 
       emptyChooser.style.display = 'none';
-      filesGrid.style.display = 'grid';
-      addMoreBtn.style.display = 'inline-flex';
-      filesGrid.innerHTML = '';
+      selectedArea.style.display = 'flex';
+      horizontalScrollRow.innerHTML = '';
 
       selectedFiles.forEach((file, idx) => {
         const card = document.createElement('div');
-        card.className = 'file-item';
+        card.className = 'file-card-col';
+        card.onclick = () => openFilePreview(idx);
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.className = 'remove-file-btn';
+        removeBtn.className = 'close-file-btn';
         removeBtn.title = 'ফাইল বাদ দিন';
-        removeBtn.innerHTML = '×';
+        removeBtn.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        `;
         removeBtn.onclick = (e) => {
           e.stopPropagation();
-          removeFileAt(idx);
+          removeSingleFile(idx);
         };
 
-        const previewBox = document.createElement('div');
-        previewBox.className = 'preview-box';
+        const thumbBox = document.createElement('div');
+        thumbBox.className = 'thumb-box';
 
-        if (file.type && file.type.startsWith('image/')) {
+        if (isImageFile(file)) {
+          const url = URL.createObjectURL(file);
+          activeObjectUrls.push(url);
           const img = document.createElement('img');
-          const objectUrl = URL.createObjectURL(file);
-          img.src = objectUrl;
+          img.src = url;
           img.alt = file.name;
-          img.onload = () => URL.revokeObjectURL(objectUrl);
-          previewBox.appendChild(img);
+          thumbBox.appendChild(img);
+        } else if (isVideoFile(file)) {
+          const url = URL.createObjectURL(file);
+          activeObjectUrls.push(url);
+          const vid = document.createElement('video');
+          vid.src = url;
+          vid.muted = true;
+          vid.preload = 'metadata';
+          thumbBox.appendChild(vid);
+
+          const badge = document.createElement('span');
+          badge.className = 'video-play-tag';
+          badge.innerHTML = `
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>VIDEO</span>
+          `;
+          thumbBox.appendChild(badge);
         } else {
-          const parts = file.name.split('.');
-          const ext = parts.length > 1 ? parts.pop() : 'FILE';
-          previewBox.innerHTML = `
-            <div class="doc-placeholder">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          const ext = getFileExtension(file.name) || 'FILE';
+          thumbBox.innerHTML = `
+            <div class="file-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
               </svg>
-              <span class="doc-ext">${ext}</span>
+              <span class="file-ext-pill">${ext}</span>
             </div>
           `;
         }
 
-        const meta = document.createElement('div');
-        meta.className = 'file-meta';
-        meta.innerHTML = `
-          <div class="file-name" title="${file.name}">${file.name}</div>
-          <div class="file-size">${formatBytes(file.size)}</div>
-        `;
+        const nameEl = document.createElement('div');
+        nameEl.className = 'file-card-name';
+        nameEl.textContent = file.name;
+
+        const sizeEl = document.createElement('div');
+        sizeEl.className = 'file-card-size';
+        sizeEl.textContent = formatSize(file.size);
 
         card.appendChild(removeBtn);
-        card.appendChild(previewBox);
-        card.appendChild(meta);
-        filesGrid.appendChild(card);
+        card.appendChild(thumbBox);
+        card.appendChild(nameEl);
+        card.appendChild(sizeEl);
+        horizontalScrollRow.appendChild(card);
       });
     }
 
-    function readFileAsBase64(file) {
+    /* Large Preview Modal Logic */
+    let currentPreviewUrl = null;
+
+    function openFilePreview(index) {
+      const file = selectedFiles[index];
+      if (!file) return;
+
+      const stage = document.getElementById('previewStage');
+      const title = document.getElementById('previewTitle');
+      title.textContent = file.name;
+      stage.innerHTML = '';
+
+      if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = null;
+      }
+
+      const fileUrl = URL.createObjectURL(file);
+      currentPreviewUrl = fileUrl;
+
+      if (isImageFile(file)) {
+        const img = document.createElement('img');
+        img.src = fileUrl;
+        img.alt = file.name;
+        stage.appendChild(img);
+      } else if (isVideoFile(file)) {
+        const video = document.createElement('video');
+        video.src = fileUrl;
+        video.controls = true;
+        video.autoplay = true;
+        stage.appendChild(video);
+      } else if (isPdfFile(file)) {
+        const iframe = document.createElement('iframe');
+        iframe.src = fileUrl;
+        stage.appendChild(iframe);
+      } else {
+        stage.innerHTML = `
+          <div class="unsupported-preview-box">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <div style="font-size: 16px; font-weight: 700;">${file.name}</div>
+            <div style="font-size: 13px; color: #cbd5e1;">এই ফাইল টাইপের সরাসরি প্রিভিউ ব্রাউজারে সমর্থিত নয় (${formatSize(file.size)})</div>
+          </div>
+        `;
+      }
+
+      isPreviewOpen = true;
+      document.getElementById('previewOverlay').classList.add('active');
+      history.pushState({ view: 'preview' }, '');
+    }
+
+    function closeFilePreview(fromPopstate = false) {
+      if (!isPreviewOpen) return;
+      isPreviewOpen = false;
+      document.getElementById('previewOverlay').classList.remove('active');
+
+      const stage = document.getElementById('previewStage');
+      const vid = stage.querySelector('video');
+      if (vid) vid.pause();
+      stage.innerHTML = '';
+
+      if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = null;
+      }
+
+      if (!fromPopstate && history.state && history.state.view === 'preview') {
+        history.back();
+      }
+    }
+
+    function handlePreviewBackdropClick(e) {
+      if (e.target.id === 'previewOverlay') {
+        closeFilePreview();
+      }
+    }
+
+    /* Upload & Progress with Flying Bird */
+    function readBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = () => reject(new Error('ফাইল পড়তে সমস্যা হয়েছে।'));
+        reader.onerror = () => reject(new Error('ফাইল পড়া যায়নি'));
         reader.readAsDataURL(file);
       });
     }
 
-    async function uploadSingleFile(file) {
-      const base64Data = await readFileAsBase64(file);
-      const res = await fetch(SCRIPT_URL, {
+    async function uploadOne(file) {
+      const base64Data = await readBase64(file);
+      const response = await fetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           filename: file.name,
@@ -813,98 +1363,147 @@
           base64Data: base64Data
         })
       });
-      const data = await res.json();
-      if (data.status !== 'success') {
-        throw new Error(data.message || 'আপলোড ব্যর্থ হয়েছে');
+      const result = await response.json();
+      if (result.status !== 'success') {
+        throw new Error(result.message || 'আপলোড ব্যর্থ');
       }
-      return data;
+      return result;
     }
 
-    function updateProgressUI(total, completed, currentFileName, subPercent = 0) {
-      const remaining = Math.max(0, total - completed);
-      const overallPercent = Math.min(100, Math.round(((completed + subPercent) / total) * 100));
+    function updateBirdProgress(total, completed, currentName, fraction) {
+      const left = Math.max(0, total - completed);
+      const pct = Math.min(100, Math.round(((completed + fraction) / total) * 100));
 
-      document.getElementById('progressPercent').textContent = `${toBanglaDigits(overallPercent)}%`;
-      document.getElementById('progressFill').style.width = `${overallPercent}%`;
-      document.getElementById('totalFilesCount').textContent = toBanglaDigits(total);
-      document.getElementById('completedFilesCount').textContent = toBanglaDigits(completed);
-      document.getElementById('remainingFilesCount').textContent = toBanglaDigits(remaining);
-      document.getElementById('currentFileLabel').textContent = currentFileName ? `ফাইলঃ ${currentFileName}` : 'সম্পন্ন হয়েছে';
+      document.getElementById('progressPercentText').textContent = `${toBanglaDigits(pct)}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('birdRunner').style.left = `${Math.min(92, Math.max(6, pct))}%`;
+      document.getElementById('progressFileName').textContent = currentName ? `ফাইলঃ ${currentName}` : 'সম্পন্ন';
+      document.getElementById('statTotal').textContent = toBanglaDigits(total);
+      document.getElementById('statDone').textContent = toBanglaDigits(completed);
+      document.getElementById('statLeft').textContent = toBanglaDigits(left);
     }
 
-    async function startUploadProcess() {
-      if (selectedFiles.length === 0) return;
+    async function startUpload() {
+      if (selectedFiles.length === 0 || isUploading) return;
+
+      isUploading = true;
+      cancelUploadRequested = false;
 
       const total = selectedFiles.length;
       let completed = 0;
-      let failedFiles = [];
+      let failed = [];
 
-      const progressModal = document.getElementById('progressModal');
-      updateProgressUI(total, 0, selectedFiles[0].name, 0.15);
-      progressModal.classList.add('show');
+      updateBirdProgress(total, 0, selectedFiles[0].name, 0.15);
+      document.getElementById('progressOverlay').classList.add('active');
+      history.pushState({ view: 'uploading' }, '');
 
       for (let i = 0; i < total; i++) {
+        if (cancelUploadRequested) break;
+
         const file = selectedFiles[i];
-        updateProgressUI(total, completed, file.name, 0.25);
+        updateBirdProgress(total, completed, file.name, 0.35);
 
         try {
-          await uploadSingleFile(file);
+          await uploadOne(file);
+          if (cancelUploadRequested) break;
           completed++;
-          updateProgressUI(total, completed, i + 1 < total ? selectedFiles[i + 1].name : 'সম্পন্ন', 0);
+          updateBirdProgress(total, completed, i + 1 < total ? selectedFiles[i + 1].name : 'সম্পন্ন', 0);
         } catch (err) {
-          failedFiles.push(file.name);
+          if (cancelUploadRequested) break;
+          failed.push(file.name);
           completed++;
-          updateProgressUI(total, completed, i + 1 < total ? selectedFiles[i + 1].name : 'সম্পন্ন', 0);
+          updateBirdProgress(total, completed, i + 1 < total ? selectedFiles[i + 1].name : 'সম্পন্ন', 0);
         }
       }
 
-      updateProgressUI(total, total, 'আপলোড সম্পন্ন', 0);
-      document.getElementById('progressPercent').textContent = '১০০%';
-      document.getElementById('progressFill').style.width = '100%';
+      const wasCancelled = cancelUploadRequested;
+      isUploading = false;
+      document.getElementById('progressOverlay').classList.remove('active');
+      document.getElementById('cancelConfirmOverlay').classList.remove('active');
 
-      setTimeout(() => {
-        progressModal.classList.remove('show');
-        showSuccessPopup(total, failedFiles);
-      }, 350);
+      if (!wasCancelled) {
+        updateBirdProgress(total, total, 'সম্পন্ন', 0);
+        document.getElementById('progressPercentText').textContent = '১০০%';
+        document.getElementById('progressBarFill').style.width = '100%';
+        document.getElementById('birdRunner').style.left = '92%';
+        showSuccessModal(total, failed);
+      }
     }
 
-    function showSuccessPopup(total, failedFiles) {
-      const successCount = total - failedFiles.length;
-      const titleEl = document.getElementById('successTitle');
-      const descEl = document.getElementById('successDesc');
+    function requestCancelUpload() {
+      if (!isUploading) return;
+      document.getElementById('cancelConfirmOverlay').classList.add('active');
+    }
 
-      if (failedFiles.length === 0) {
-        titleEl.textContent = 'ফাইল সফলভাবে পাঠানো হয়েছে!';
-        descEl.textContent = `মোট ${toBanglaDigits(successCount)} টি ফাইল তারেক ডিজিটাল সেন্টারে সফলভাবে জমা হয়েছে।`;
+    function dismissCancelConfirm() {
+      document.getElementById('cancelConfirmOverlay').classList.remove('active');
+    }
+
+    function confirmCancelUpload() {
+      cancelUploadRequested = true;
+      isUploading = false;
+      document.getElementById('cancelConfirmOverlay').classList.remove('active');
+      document.getElementById('progressOverlay').classList.remove('active');
+    }
+
+    function showSuccessModal(total, failed) {
+      const okCount = total - failed.length;
+      const heading = document.getElementById('successHeading');
+      const subText = document.getElementById('successSubText');
+
+      if (failed.length === 0) {
+        heading.textContent = 'ফাইল সফলভাবে পাঠানো হয়েছে!';
+        subText.textContent = `মোট ${toBanglaDigits(okCount)} টি ফাইল তারেক ডিজিটাল সেন্টারে পৌঁছে গেছে।`;
       } else {
-        titleEl.textContent = 'আপলোড প্রক্রিয়া সম্পন্ন হয়েছে';
-        descEl.textContent = `${toBanglaDigits(successCount)} টি ফাইল জমা হয়েছে। সমস্যা হয়েছেঃ ${failedFiles.join(', ')}`;
+        heading.textContent = 'আপলোড সম্পন্ন হয়েছে';
+        subText.textContent = `${toBanglaDigits(okCount)} টি ফাইল জমা হয়েছে। সমস্যা হয়েছেঃ ${failed.join(', ')}`;
       }
 
-      document.getElementById('successModal').classList.add('show');
+      document.getElementById('successOverlay').classList.add('active');
     }
 
-    function closeSuccessModal() {
-      document.getElementById('successModal').classList.remove('show');
-    }
-
-    function sendMoreFiles() {
-      closeSuccessModal();
+    function closeSuccessAndClear() {
+      document.getElementById('successOverlay').classList.remove('active');
       selectedFiles = [];
-      renderSelectedFiles();
-      setTimeout(() => openFilePicker(), 180);
+      renderFilesRow();
     }
 
-    // Auto-open file picker on page visit
+    function sendMoreFromSuccess() {
+      document.getElementById('successOverlay').classList.remove('active');
+      selectedFiles = [];
+      renderFilesRow();
+    }
+
+    /* Exit Alert on Main Home Back */
+    function dismissExitAlert() {
+      document.getElementById('exitAlertOverlay').classList.remove('active');
+      history.pushState({ view: 'home' }, '');
+    }
+
+    function confirmExitPage() {
+      document.getElementById('exitAlertOverlay').classList.remove('active');
+      window.location.href = 'about:blank';
+    }
+
+    window.addEventListener('popstate', () => {
+      if (isPreviewOpen) {
+        closeFilePreview(true);
+        return;
+      }
+
+      if (isUploading) {
+        history.pushState({ view: 'uploading' }, '');
+        requestCancelUpload();
+        return;
+      }
+
+      document.getElementById('exitAlertOverlay').classList.add('active');
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
-      renderSelectedFiles();
-      setTimeout(() => {
-        try {
-          fileInput.click();
-        } catch (e) {
-          // Fallback if browser blocks automatic picker
-        }
-      }, 300);
+      renderFilesRow();
+      history.replaceState({ view: 'home' }, '');
+      history.pushState({ view: 'home' }, '');
     });
   </script>
 </body>
