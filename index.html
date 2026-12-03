@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফাইল পাঠান</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 16px;
+      max-width: 460px;
+      margin: auto;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    #status {
+      margin-top: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h2>ফাইল সিলেক্ট করে পাঠান</h2>
+  <input type="file" id="fileInput" /><br><br>
+  <button id="sendBtn" onclick="sendFile()">আপলোড করুন</button>
+  <p id="status"></p>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwLBAkO0J-s5fYNJF8jGTI68yz0VlgS2Cx1dd2MCKr57iEubB_zhgnYBh5sz8i27RmD/exec';
+
+    function sendFile() {
+      const input = document.getElementById('fileInput');
+      const statusEl = document.getElementById('status');
+      const btn = document.getElementById('sendBtn');
+
+      if (!input.files || !input.files[0]) {
+        statusEl.innerText = 'আগে একটি ফাইল সিলেক্ট করুন।';
+        return;
+      }
+
+      const file = input.files[0];
+      const reader = new FileReader();
+
+      btn.disabled = true;
+      statusEl.innerText = 'ফাইল পাঠানো হচ্ছে...';
+
+      reader.onload = async function () {
+        const base64Data = reader.result.split(',')[1];
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              filename: file.name,
+              mimeType: file.type || 'application/octet-stream',
+              base64Data: base64Data
+            })
+          });
+          const result = await res.json();
+          if (result.status === 'success') {
+            statusEl.innerText = 'সফলভাবে জমা হয়েছে: ' + result.fileName;
+            input.value = '';
+          } else {
+            statusEl.innerText = 'সমস্যা হয়েছে: ' + result.message;
+          }
+        } catch (err) {
+          statusEl.innerText = 'নেটওয়ার্ক বা সার্ভারে সমস্যা হয়েছে।';
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
